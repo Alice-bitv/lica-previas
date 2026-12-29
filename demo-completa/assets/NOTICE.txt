@@ -1,0 +1,3 @@
+Lica Fit: demonstração personalizada para avaliação, com dados de exemplo fictícios.
+O aplicativo e as telas de demonstração derivam do projeto Shapeiro, de Matheus Bueno Mongarde, sob licença MIT (veja LICENSE-shapeiro.txt). A ilustração do mascote é a mesma do projeto. O layout e a interação da apresentação tomam como referência a demonstração pública do autor. A identificação Lica Fit e a academia são personalizações da prévia; não implicam autoria original do software ou parceria comercial.
+As fontes Passion One, Source Sans 3 e Barlow são distribuídas conforme suas licenças OFL incluídas neste diretório.

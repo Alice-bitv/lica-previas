@@ -21,32 +21,101 @@
     a { color: #d8c5ff; }
     .cta { display: inline-block; background: #d8c5ff; color: #211437; border-radius: .6rem; padding: .75rem 1rem; font-weight: 750; }
     :focus-visible { outline: 2px solid #ffda9f; outline-offset: 4px; }
+  
+    main { width: min(100% - 2rem, 68rem); }
+    .hero { padding-block: clamp(1rem, 5vw, 4rem); max-width: 47rem; }
+    .hero p { max-width: 36rem; }
+    .demo { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .demo nav { display: grid; gap: .5rem; align-content: start; }
+    .demo nav a { display: block; padding: .8rem 1rem; border: 1px solid #554a65; border-radius: .6rem; text-decoration: none; }
+    .demo nav a[aria-current] { background: #d8c5ff; color: #211437; font-weight: 750; }
+    .metric { display: block; font-size: clamp(1.65rem, 5vw, 2.65rem); font-weight: 750; color: #d8c5ff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { border-bottom: 1px solid #484057; padding: .6rem .35rem; }
+    footer { border-top: 1px solid #484057; padding-top: 1.5rem; }
+    @media (max-width: 44rem) { .demo { grid-template-columns: 1fr; } .demo nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <div class="brand">Lica Tech · Prévia do Shapeiro</div>
-      <h1>Veja quem está com a mensalidade em aberto.</h1>
-      <p>Abra um cadastro para conferir o plano e o vencimento antes de fazer contato.</p>
+    <header class="hero">
+      <div class="brand">Lica Tech · Shapeiro</div>
+      <h1>A rotina da academia em quatro telas.</h1>
+      <p>Acompanhe a evolução dos alunos, consulte fichas de treino, confira mensalidades e veja os resultados do CrossFit.</p>
+      <a class="cta" href="#demo">Explorar a demo</a>
     </header>
-    <section class="panel" aria-labelledby="recepcao">
-      <h2 id="recepcao">Recepção da academia</h2>
-      <p>Exemplo com alunos e valores fictícios.</p>
-      <p class="balance">2 mensalidades vencidas · R$ 228,00 em aberto</p>
-      <details>
-        <summary>Ana M. · R$ 109,00</summary>
-        <p>Plano Musculação. Venceu em 18/12/2026. Pagamento pendente.</p>
-      </details>
-      <details>
-        <summary>Rafael S. · R$ 119,00</summary>
-        <p>Plano Musculação + Funcional. Venceu em 22/12/2026. Pagamento pendente.</p>
-      </details>
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <div>
+        <h2 id="demo-title">Explore o Shapeiro</h2>
+        <p>Academia de exemplo com dados fictícios.</p>
+        <nav aria-label="Visões da demonstração">
+          <a href="#evolucao">Evolução</a>
+          <a href="#treinos">Treinos</a>
+          <a href="#caixa">Caixa</a>
+          <a href="#crossfit">CrossFit</a>
+        </nav>
+      </div>
+      <div>
+        <article class="panel" id="evolucao">
+          <h2>Evolução da Marina</h2>
+          <p>Avaliações de outubro e dezembro</p>
+          <span class="metric">−2,4 kg</span>
+          <p>Variação de peso entre as duas avaliações.</p>
+          <table>
+            <thead><tr><th scope="col">Medida</th><th scope="col">Outubro</th><th scope="col">Dezembro</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Peso</th><td>72,4 kg</td><td>70,0 kg</td></tr>
+              <tr><th scope="row">Gordura corporal</th><td>30%</td><td>28%</td></tr>
+              <tr><th scope="row">Massa magra</th><td>50,7 kg</td><td>50,4 kg</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="panel" id="treinos">
+          <h2>Ficha de musculação</h2>
+          <p>Abra cada treino para consultar as séries.</p>
+          <details open><summary>A · Peito e tríceps</summary><p>Supino com halteres · 3 × 10<br>Tríceps na polia · 3 × 12</p></details>
+          <details><summary>B · Costas e bíceps</summary><p>Puxada frontal · 3 × 12<br>Rosca alternada · 3 × 10</p></details>
+          <details><summary>C · Pernas</summary><p>Agachamento · 4 × 8<br>Leg press · 3 × 12</p></details>
+        </article>
+        <article class="panel" id="caixa">
+          <h2>Mensalidades</h2>
+          <span class="metric">R$ 228,00</span>
+          <p>2 mensalidades vencidas</p>
+          <details><summary>Ana M. · R$ 109,00</summary><p>Musculação · vencimento em 18/12/2026.</p></details>
+          <details><summary>Rafael S. · R$ 119,00</summary><p>Musculação e funcional · vencimento em 22/12/2026.</p></details>
+        </article>
+        <article class="panel" id="crossfit">
+          <h2>Ranking do treino Fran</h2>
+          <p>21, 15 e 9 repetições de thrusters e barras.</p>
+          <table>
+            <thead><tr><th scope="col">Posição</th><th scope="col">Atleta</th><th scope="col">Tempo</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Camila</td><td>04:22</td></tr>
+              <tr><td>2</td><td>Bruno</td><td>04:47</td></tr>
+              <tr><td>3</td><td>Marina</td><td>05:11</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
     </section>
     <footer>
       <a class="cta" href="https://www.instagram.com/lica.tech/">Pedir uma demonstração</a>
-      <p>Prévia independente da Lica Tech baseada no <a href="https://deidegraca.com.br/shapeiro">Shapeiro, projeto aberto de Matheus Mongarde</a>.</p>
+      <p>Prévia da Lica Tech baseada no <a href="https://deidegraca.com.br/shapeiro">Shapeiro, projeto aberto de Matheus Mongarde</a>.</p>
     </footer>
   </main>
+  <script>
+    const links = [...document.querySelectorAll('#demo nav a')];
+    function showView() {
+      const active = links.find(link => link.hash === location.hash) || links[0];
+      for (const link of links) {
+        const selected = link === active;
+        document.getElementById(link.hash.slice(1)).hidden = !selected;
+        if (selected) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange', showView);
+    showView();
+  </script>
 </body>
 </html>
